@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dino – Coaching Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap');
+:root {
+  --bg:#0e0e0f; --bg2:#161618; --bg3:#1e1e21; --bg4:#26262a;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
+  --text:#f0f0f0; --text2:#888; --text3:#555;
+  --green:#22c47a; --green-dim:rgba(34,196,122,0.12);
+  --purple:#8b7cf8; --amber:#f0a232; --amber-dim:rgba(240,162,50,0.12);
+  --red:#f05252; --red-dim:rgba(240,82,82,0.1);
+  --radius:10px; --radius-lg:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;font-size:14px;min-height:100vh}
+.shell{max-width:780px;margin:0 auto;padding:28px 16px 80px}
+.logo{font-size:18px;font-weight:700;margin-bottom:3px}
+.logo span{color:var(--green)}
+.tagline{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:24px}
+.nav{display:flex;gap:4px;background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:4px;margin-bottom:20px}
+.nb{flex:1;font-family:'Syne',sans-serif;font-size:13px;font-weight:500;padding:8px 12px;border-radius:8px;border:none;background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s;text-align:center}
+.nb:hover{color:var(--text);background:var(--bg3)}
+.nb.active{background:var(--bg4);color:var(--text);border:0.5px solid var(--border2)}
+.sec{display:none}.sec.active{display:block}
+.card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:12px}
+.ctitle{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;font-family:'DM Mono',monospace;margin-bottom:14px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+.metric{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px}
+.ml{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:3px}
+.mv{font-size:22px;font-weight:700;line-height:1}
+.mu{font-size:11px;color:var(--text3);margin-top:2px}
+label{display:block;font-size:12px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:4px;margin-top:10px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:'Syne',sans-serif;font-size:13px;padding:9px 12px;outline:none;transition:border-color 0.15s;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--border2)}
+textarea{min-height:60px;resize:vertical}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px;cursor:pointer}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.r4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.btn{font-family:'Syne',sans-serif;font-size:13px;font-weight:500;padding:9px 18px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg3);color:var(--text);cursor:pointer;margin-top:12px;transition:all 0.15s}
+.btn:hover{background:var(--bg4)}
+.btn-g{font-family:'Syne',sans-serif;font-size:13px;font-weight:500;padding:9px 18px;border-radius:var(--radius);border:0.5px solid rgba(34,196,122,0.35);background:var(--green-dim);color:var(--green);cursor:pointer;margin-top:12px;transition:all 0.15s}
+.btn-g:hover{background:rgba(34,196,122,0.2)}
+.btn-r{font-family:'Syne',sans-serif;font-size:12px;padding:5px 12px;border-radius:var(--radius);border:0.5px solid rgba(240,82,82,0.35);background:var(--red-dim);color:var(--red);cursor:pointer;transition:all 0.15s}
+.btn-r:hover{background:rgba(240,82,82,0.2)}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.sep{height:0.5px;background:var(--border);margin:14px 0}
+.badge{display:inline-block;font-size:11px;font-family:'DM Mono',monospace;padding:2px 8px;border-radius:6px;font-weight:500}
+.b-g{background:var(--green-dim);color:var(--green)}
+.b-a{background:var(--amber-dim);color:var(--amber)}
+.b-p{background:rgba(139,124,248,0.12);color:#8b7cf8}
+.b-r{background:var(--red-dim);color:var(--red)}
+.pbb{background:var(--bg4);border-radius:4px;height:5px;margin-top:4px;overflow:hidden}
+.pb{height:5px;border-radius:4px;transition:width 0.3s}
+.re{border-bottom:0.5px solid var(--border);padding:10px 0}
+.re:last-child{border-bottom:none}
+.rm{font-size:14px;color:var(--text);font-weight:500}
+.rr{font-size:12px;color:var(--text3);font-family:'DM Mono',monospace;flex-shrink:0}
+.ex-block{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}
+.ex-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
+.setrow{display:grid;grid-template-columns:26px 1fr 70px 70px 54px 22px;gap:6px;align-items:center;margin-bottom:5px}
+.setrow span{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+.setrow input{font-size:13px}
+.icon-btn{background:transparent;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0;line-height:1;transition:color 0.1s}
+.icon-btn:hover{color:var(--text)}
+.edit-box{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px;margin-top:8px}
+.wbar{height:72px;display:flex;align-items:flex-end;gap:3px;margin-bottom:4px}
+.wlbl{display:flex;gap:3px;margin-bottom:10px}
+.phase-bar{display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin-bottom:12px}
+.upload-lbl{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:12px;padding:9px 18px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;transition:all 0.15s}
+.upload-lbl:hover{color:var(--text);background:var(--bg4)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="logo">DINO <span>COACHING HUB</span></div>
+<div class="tagline">Munich Ravens · Offensive Tackle · EFA</div>
+
+<div class="nav">
+  <button class="nb active" onclick="go('dash',this)">Übersicht</button>
+  <button class="nb" onclick="go('training',this)">Training</button>
+  <button class="nb" onclick="go('makros',this)">Makros</button>
+</div>
+
+<!-- ÜBERSICHT -->
+<div id="s-dash" class="sec active">
+
+  <div class="phase-bar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace">aktuelle phase</span>
+      <span id="phase-label" style="font-size:13px;font-weight:600;color:var(--green)">—</span>
+    </div>
+    <select id="phase-select" onchange="savePhase()" style="width:auto;font-size:12px;padding:5px 28px 5px 10px">
+      <option value="">— wählen —</option>
+      <option value="Lean Bulk">Lean Bulk</option>
+      <option value="Body Recomp">Body Recomp</option>
+      <option value="Maintain">Maintain</option>
+      <option value="Cut">Cut</option>
+      <option value="Peaking (Saison)">Peaking (Saison)</option>
+      <option value="Off-Season">Off-Season</option>
+      <option value="Deload">Deload</option>
+    </select>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="ml">Gewicht heute</div><div class="mv" id="d-kg">—</div><div class="mu">kg</div></div>
+    <div class="metric"><div class="ml">7-Tage Schnitt</div><div class="mv" id="d-avg">—</div><div class="mu">kg</div></div>
+    <div class="metric"><div class="ml">Kalorien</div><div class="mv" id="d-kcal">—</div><div class="mu">kcal</div></div>
+    <div class="metric"><div class="ml">Protein</div><div class="mv" id="d-prot">—</div><div class="mu">g</div></div>
+    <div class="metric"><div class="ml">Carbs</div><div class="mv" id="d-carb">—</div><div class="mu">g</div></div>
+    <div class="metric"><div class="ml">Fett</div><div class="mv" id="d-fat">—</div><div class="mu">g</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Tages-Check-in</div>
+    <div class="r2">
+      <div><label>Körpergewicht (kg)</label><input type="number" id="ci-kg" placeholder="112.5" step="0.1"></div>
+      <div><label>Schlaf (h)</label><input type="number" id="ci-sleep" placeholder="7.5" step="0.5"></div>
+    </div>
+    <label>Energie</label>
+    <select id="ci-feel">
+      <option value="5">Top</option>
+      <option value="4">Gut</option>
+      <option value="3" selected>Okay</option>
+      <option value="2">Müde</option>
+      <option value="1">Schlecht</option>
+    </select>
+    <div class="brow"><button class="btn" onclick="saveCheckin()">Speichern</button></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Gewichtsverlauf</div>
+    <div class="wbar" id="wbar"></div>
+    <div class="wlbl" id="wlbl"></div>
+    <div id="ci-log" style="font-size:13px;color:var(--text3)">Noch keine Check-ins.</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Letzte Trainingstage</div>
+    <div id="dash-training" style="font-size:13px;color:var(--text3)">Noch keine Einheiten.</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Daten sichern</div>
+    <div style="font-size:12px;color:var(--text3);font-family:'DM Mono',monospace;line-height:1.7;margin-bottom:12px">Exportiere vor jedem Update. Import stellt alles wieder her.</div>
+    <div class="brow" style="margin-top:0">
+      <button class="btn-g" style="margin-top:0" onclick="exportData()">Export (JSON) ↓</button>
+      <label class="upload-lbl">Import (JSON)<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
+    </div>
+    <div id="import-msg" style="display:none;margin-top:10px;font-size:12px;font-family:'DM Mono',monospace;padding:8px 12px;border-radius:var(--radius);background:var(--green-dim);color:var(--green)"></div>
+  </div>
+
+</div>
+
+<!-- TRAINING -->
+<div id="s-training" class="sec">
+
+  <div class="card">
+    <div class="ctitle">Einheit eintragen</div>
+    <div class="r2">
+      <div><label>Datum</label><input type="date" id="t-date"></div>
+      <div><label>Typ</label>
+        <select id="t-split" onchange="renderSets()">
+          <option value="upper">Gym – Upper</option>
+          <option value="lowerA">Gym – Lower A</option>
+          <option value="lowerB">Gym – Lower B</option>
+          <option value="football">Football Training</option>
+          <option value="fbUpper">Football + Gym Upper</option>
+          <option value="fbLowerA">Football + Gym Lower A</option>
+          <option value="fbLowerB">Football + Gym Lower B</option>
+          <option value="rest">Rest Day</option>
+        </select>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div id="sets-container"></div>
+    <div id="feel-row" class="r2">
+      <div><label>Gefühl (1–10)</label><input type="number" id="t-feel" min="1" max="10" placeholder="8"></div>
+      <div><label>Energie</label>
+        <select id="t-energy">
+          <option>Top</option><option selected>Gut</option><option>Okay</option><option>Schlecht</option>
+        </select>
+      </div>
+    </div>
+    <label>Notizen</label>
+    <textarea id="t-notes" placeholder="Technik, Schmerzen, Besonderheiten..."></textarea>
+    <div class="brow"><button class="btn" onclick="saveTraining()">Einheit speichern</button></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Trainingshistorie</div>
+    <div id="t-history" style="font-size:13px;color:var(--text3)">Noch keine Einheiten.</div>
+  </div>
+
+</div>
+
+<!-- MAKROS -->
+<div id="s-makros" class="sec">
+
+  <div class="card">
+    <div class="ctitle">Tages-Makros eintragen</div>
+    <div class="r4">
+      <div><label>kcal</label><input type="number" id="m-kcal" placeholder="3800" oninput="liveMacros()"></div>
+      <div><label>Protein (g)</label><input type="number" id="m-prot" placeholder="248" oninput="liveMacros()"></div>
+      <div><label>Carbs (g)</label><input type="number" id="m-carb" placeholder="420" oninput="liveMacros()"></div>
+      <div><label>Fett (g)</label><input type="number" id="m-fat" placeholder="95" oninput="liveMacros()"></div>
+    </div>
+    <div class="brow"><button class="btn" onclick="saveMacros()">Tag speichern</button></div>
+  </div>
+
+  <div class="card" id="live-card" style="display:none">
+    <div class="ctitle">Live</div>
+    <div id="live-bars"></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Makro-Verlauf</div>
+    <div id="m-history" style="font-size:13px;color:var(--text3)">Noch keine Einträge.</div>
+  </div>
+
+</div>
+
+</div>
+<script>
+const SPLITS = {
+  upper:  [{n:'DB Bench Press',s:2},{n:'Schrägbank Smith Machine',s:1},{n:'Butterfly',s:1},{n:'Latzug',s:2},{n:'T-Bar Rows',s:2},{n:'Military Press',s:1},{n:'Seitheben unilateral',s:2},{n:'Curls',s:2},{n:'Dips',s:2},{n:'Trizeps Extensions',s:2}],
+  lowerA: [{n:'Squats',s:3},{n:'Hang Cleans',s:2},{n:'Back Extensions',s:2},{n:'Beinstrecker',s:2},{n:'Beinbeuger',s:2},{n:'Core',s:2}],
+  lowerB: [{n:'Front Squats',s:2},{n:'SLDLs',s:2},{n:'Power Cleans',s:2},{n:'Beinstrecker',s:2},{n:'Beinbeuger',s:2},{n:'Core',s:2}]
+};
+const LABELS = {upper:'Gym – Upper',lowerA:'Gym – Lower A',lowerB:'Gym – Lower B',football:'Football',fbUpper:'Football + Upper',fbLowerA:'Football + Lower A',fbLowerB:'Football + Lower B',rest:'Rest Day'};
+const GYM    = {fbUpper:'upper',fbLowerA:'lowerA',fbLowerB:'lowerB'};
+const BADGEC = {upper:'b-g',lowerA:'b-g',lowerB:'b-g',football:'b-a',fbUpper:'b-r',fbLowerA:'b-r',fbLowerB:'b-r',rest:'b-p'};
+const FL     = {5:'Top',4:'Gut',3:'Okay',2:'Müde',1:'Schlecht'};
+
+let checkins=[], trainingLog=[], macroLog=[];
+
+function go(tab, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-'+tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+function persist() {
+  localStorage.setItem('dino_checkins', JSON.stringify(checkins));
+  localStorage.setItem('dino_training', JSON.stringify(trainingLog));
+  localStorage.setItem('dino_macros',   JSON.stringify(macroLog));
+}
+
+function load() {
+  checkins    = JSON.parse(localStorage.getItem('dino_checkins')||'[]');
+  trainingLog = JSON.parse(localStorage.getItem('dino_training')||'[]');
+  macroLog    = JSON.parse(localStorage.getItem('dino_macros')  ||'[]');
+
+  if (checkins.length) {
+    document.getElementById('d-kg').textContent  = checkins[0].kg.toFixed(1);
+    const avg = checkins.slice(0,7).reduce((a,c)=>a+c.kg,0) / Math.min(7,checkins.length);
+    document.getElementById('d-avg').textContent = avg.toFixed(1);
+  }
+  if (macroLog.length) {
+    const m = macroLog[0];
+    ['kcal','prot','carb','fat'].forEach(k => document.getElementById('d-'+k).textContent = m[k]||'—');
+  }
+
+  const phase = localStorage.getItem('dino_phase')||'';
+  if (phase) { document.getElementById('phase-select').value=phase; document.getElementById('phase-label').textContent=phase; }
+
+  const today = new Date().toLocaleDateString('de-DE');
+  const last  = localStorage.getItem('dino_last_day');
+  if (last && last !== today) ['d-kcal','d-prot','d-carb','d-fat'].forEach(id => document.getElementById(id).textContent='—');
+  localStorage.setItem('dino_last_day', today);
+
+  renderCheckins(); renderWeightChart(); renderDashTraining();
+  renderTrainingHistory(); renderMacroHistory();
+}
+
+function savePhase() {
+  const v = document.getElementById('phase-select').value;
+  localStorage.setItem('dino_phase', v);
+  document.getElementById('phase-label').textContent = v||'—';
+}
+
+/* CHECK-IN */
+function saveCheckin() {
+  const kg = parseFloat(document.getElementById('ci-kg').value);
+  if (!kg) return;
+  checkins.unshift({ date:new Date().toLocaleDateString('de-DE'), kg, sleep:parseFloat(document.getElementById('ci-sleep').value)||0, feel:document.getElementById('ci-feel').value });
+  persist();
+  document.getElementById('d-kg').textContent = kg.toFixed(1);
+  const avg = checkins.slice(0,7).reduce((a,c)=>a+c.kg,0)/Math.min(7,checkins.length);
+  document.getElementById('d-avg').textContent = avg.toFixed(1);
+  document.getElementById('ci-kg').value='';
+  renderCheckins(); renderWeightChart();
+}
+
+function renderCheckins() {
+  const el = document.getElementById('ci-log');
+  if (!checkins.length) { el.innerHTML='<span style="color:var(--text3)">Noch keine Check-ins.</span>'; return; }
+  el.innerHTML = checkins.slice(0,10).map((c,i) => `
+    <div class="re">
+      <div style="flex:1">
+        <div class="rm" id="ci-txt-${i}">${c.kg.toFixed(1)} kg &nbsp;·&nbsp; Schlaf: ${c.sleep}h &nbsp;·&nbsp; ${FL[c.feel]||''}</div>
+        <div id="ci-form-${i}" style="display:none" class="edit-box">
+          <div class="r3" style="gap:6px">
+            <div><label style="margin-top:0">kg</label><input type="number" id="ci-k-${i}" value="${c.kg}" step="0.1"></div>
+            <div><label style="margin-top:0">Schlaf (h)</label><input type="number" id="ci-s-${i}" value="${c.sleep}" step="0.5"></div>
+            <div><label style="margin-top:0">Energie</label>
+              <select id="ci-f-${i}">
+                <option value="5" ${c.feel=='5'?'selected':''}>Top</option>
+                <option value="4" ${c.feel=='4'?'selected':''}>Gut</option>
+                <option value="3" ${c.feel=='3'?'selected':''}>Okay</option>
+                <option value="2" ${c.feel=='2'?'selected':''}>Müde</option>
+                <option value="1" ${c.feel=='1'?'selected':''}>Schlecht</option>
+              </select>
+            </div>
+          </div>
+          <div class="brow" style="margin-top:8px">
+            <button class="btn" style="margin-top:0;padding:5px 14px;font-size:12px" onclick="saveCI(${i})">Speichern</button>
+            <button class="btn" style="margin-top:0;padding:5px 14px;font-size:12px" onclick="toggleCI(${i})">Abbrechen</button>
+            <button class="btn-r" onclick="delCI(${i})">Löschen</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="rr">${c.date}</span>
+        <button class="icon-btn" onclick="toggleCI(${i})">✎</button>
+      </div>
+    </div>`).join('');
+}
+
+function toggleCI(i) {
+  const f=document.getElementById('ci-form-'+i), t=document.getElementById('ci-txt-'+i);
+  const open=f.style.display!=='none';
+  f.style.display=open?'none':'block'; t.style.display=open?'block':'none';
+}
+function saveCI(i) {
+  const kg=parseFloat(document.getElementById('ci-k-'+i).value);
+  if(!kg) return;
+  checkins[i]={...checkins[i],kg,sleep:parseFloat(document.getElementById('ci-s-'+i).value)||0,feel:document.getElementById('ci-f-'+i).value};
+  persist();
+  if(i===0){document.getElementById('d-kg').textContent=kg.toFixed(1);const avg=checkins.slice(0,7).reduce((a,c)=>a+c.kg,0)/Math.min(7,checkins.length);document.getElementById('d-avg').textContent=avg.toFixed(1);}
+  renderCheckins(); renderWeightChart();
+}
+function delCI(i) {
+  if(!confirm('Eintrag löschen?')) return;
+  checkins.splice(i,1); persist(); renderCheckins(); renderWeightChart();
+}
+
+function renderWeightChart() {
+  const area=document.getElementById('wbar'), lbl=document.getElementById('wlbl');
+  if(checkins.length<2){area.innerHTML='<span style="font-size:11px;color:var(--text3);font-family:\'DM Mono\',monospace">Min. 2 Check-ins für Chart.</span>';lbl.innerHTML='';return;}
+  const data=checkins.slice(0,10).reverse();
+  const mn=Math.min(...data.map(d=>d.kg))-0.5, mx=Math.max(...data.map(d=>d.kg))+0.5, rng=mx-mn;
+  area.innerHTML=data.map(d=>{const h=Math.max(4,Math.round(((d.kg-mn)/rng)*65));return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace">${d.kg.toFixed(1)}</span><div style="width:100%;height:${h}px;background:var(--green);border-radius:3px 3px 0 0;opacity:0.85"></div></div>`;}).join('');
+  lbl.innerHTML=data.map(d=>`<div style="flex:1;font-size:10px;color:var(--text3);text-align:center;font-family:'DM Mono',monospace">${d.date.slice(0,5)}</div>`).join('');
+}
+
+/* TRAINING */
+function renderSets() {
+  const split=document.getElementById('t-split').value;
+  const c=document.getElementById('sets-container');
+  const fr=document.getElementById('feel-row');
+  if(split==='rest'){c.innerHTML=`<div style="padding:12px;background:var(--bg3);border-radius:var(--radius);border:0.5px solid var(--border);color:var(--text2);font-size:13px;text-align:center">Rest Day — nur Notizen</div>`;fr.style.display='none';return;}
+  if(split==='football'){c.innerHTML=`<div style="padding:12px;background:var(--bg3);border-radius:var(--radius);border:0.5px solid var(--border);color:var(--text2);font-size:13px;text-align:center">Football Training — Notizen unten eintragen</div>`;fr.style.display='none';return;}
+  fr.style.display='grid';
+  const gk=GYM[split]||split;
+  const exes=SPLITS[gk]||[];
+  c.innerHTML=exes.map((ex,ei)=>{
+    const rows=Array.from({length:ex.s},(_,si)=>`<div class="setrow" id="sr-${ei}-${si}"><span>S${si+1}</span><span style="font-size:11px;color:var(--text2)">${ex.n.length>18?ex.n.slice(0,18)+'…':ex.n}</span><input type="number" placeholder="kg" step="0.5"><input type="number" placeholder="Wdh"><input type="number" placeholder="RIR" min="0" max="5"><button class="icon-btn" onclick="addSet(${ei},${si})">+</button></div>`).join('');
+    return`<div class="ex-block" id="exb-${ei}"><div class="ex-name">${ex.n}</div>${rows}</div>`;
+  }).join('');
+}
+
+function addSet(ei,si) {
+  const ref=document.getElementById('sr-'+ei+'-'+si);
+  const nr=document.createElement('div'); nr.className='setrow';
+  nr.innerHTML=`<span>+</span><span></span><input type="number" placeholder="kg" step="0.5"><input type="number" placeholder="Wdh"><input type="number" placeholder="RIR" min="0" max="5"><button class="icon-btn" onclick="this.parentElement.remove()">×</button>`;
+  ref.parentElement.insertBefore(nr,ref.nextSibling);
+}
+
+function getSets() {
+  const split=document.getElementById('t-split').value;
+  const gk=GYM[split]||split;
+  if(!SPLITS[gk]) return [];
+  return Array.from(document.querySelectorAll('.ex-block')).map((b,ei)=>{
+    const name=SPLITS[gk][ei]?.n||'Übung';
+    const sets=Array.from(b.querySelectorAll('.setrow')).map(r=>{const inp=r.querySelectorAll('input');return{kg:inp[0]?.value||'',reps:inp[1]?.value||'',rir:inp[2]?.value||''};}).filter(s=>s.kg||s.reps);
+    return{name,sets};
+  }).filter(e=>e.sets.length);
+}
+
+function saveTraining() {
+  const split=document.getElementById('t-split').value;
+  trainingLog.unshift({date:document.getElementById('t-date').value||new Date().toLocaleDateString('de-DE'),split,label:LABELS[split],exercises:getSets(),feel:document.getElementById('t-feel').value,energy:document.getElementById('t-energy').value,notes:document.getElementById('t-notes').value});
+  persist();
+  document.getElementById('t-notes').value=''; document.getElementById('t-feel').value='';
+  renderTrainingHistory(); renderDashTraining();
+}
+
+function renderTrainingHistory() {
+  const el=document.getElementById('t-history');
+  if(!trainingLog.length){el.innerHTML='<span style="color:var(--text3)">Noch keine Einheiten.</span>';return;}
+  el.innerHTML=trainingLog.map((e,i)=>{
+    const isRest=e.split==='rest', isFoot=e.split==='football';
+    const bc=BADGEC[e.split]||'b-g';
+    const exHTML=e.exercises?.length?e.exercises.map(ex=>`<div style="font-size:12px;color:var(--text2);margin-top:3px;font-family:'DM Mono',monospace"><span style="color:var(--text)">${ex.name}</span>: ${ex.sets.map(s=>`${s.kg}kg×${s.reps}${s.rir?'@R'+s.rir:''}`).join(' | ')}</div>`).join(''):'';
+    return`<div class="re" style="flex-direction:column;align-items:flex-start">
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center;margin-bottom:${exHTML?'6px':'0'}">
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <span class="badge ${bc}">${e.label}</span>
+          ${e.feel&&!isRest&&!isFoot?`<span class="badge b-g">Gefühl ${e.feel}/10</span>`:''}
+          ${e.energy&&!isRest&&!isFoot?`<span class="badge b-p">${e.energy}</span>`:''}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="rr">${e.date}</span>
+          <button class="icon-btn" onclick="toggleTL(${i})">✎</button>
+        </div>
+      </div>
+      <div id="tl-txt-${i}">${exHTML}${e.notes?`<div style="font-size:12px;color:var(--text2);margin-top:4px;font-style:italic">${e.notes}</div>`:''}</div>
+      <div id="tl-form-${i}" style="display:none;width:100%" class="edit-box">
+        <div class="r2" style="gap:8px">
+          <div><label style="margin-top:0">Gefühl (1–10)</label><input type="number" id="tl-feel-${i}" value="${e.feel||''}" min="1" max="10"></div>
+          <div><label style="margin-top:0">Energie</label>
+            <select id="tl-ene-${i}">
+              <option ${e.energy==='Top'?'selected':''}>Top</option>
+              <option ${e.energy==='Gut'?'selected':''}>Gut</option>
+              <option ${e.energy==='Okay'?'selected':''}>Okay</option>
+              <option ${e.energy==='Schlecht'?'selected':''}>Schlecht</option>
+            </select>
+          </div>
+        </div>
+        <label style="margin-top:8px">Notizen</label>
+        <textarea id="tl-notes-${i}" style="min-height:48px">${e.notes||''}</textarea>
+        <div class="brow" style="margin-top:8px">
+          <button class="btn" style="margin-top:0;padding:5px 14px;font-size:12px" onclick="saveTL(${i})">Speichern</button>
+          <button class="btn" style="margin-top:0;padding:5px 14px;font-size:12px" onclick="toggleTL(${i})">Abbrechen</button>
+          <button class="btn-r" onclick="delTL(${i})">Löschen</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTL(i) {
+  const f=document.getElementById('tl-form-'+i);
+  f.style.display=f.style.display==='none'?'block':'none';
+}
+function saveTL(i) {
+  trainingLog[i]={...trainingLog[i],feel:document.getElementById('tl-feel-'+i).value,energy:document.getElementById('tl-ene-'+i).value,notes:document.getElementById('tl-notes-'+i).value};
+  persist(); renderTrainingHistory(); renderDashTraining();
+}
+function delTL(i) {
+  if(!confirm('Einheit löschen?')) return;
+  trainingLog.splice(i,1); persist(); renderTrainingHistory(); renderDashTraining();
+}
+
+function renderDashTraining() {
+  const el=document.getElementById('dash-training');
+  if(!trainingLog.length){el.innerHTML='<span style="color:var(--text3)">Noch keine Einheiten.</span>';return;}
+  el.innerHTML=trainingLog.slice(0,5).map(e=>{
+    const bc=BADGEC[e.split]||'b-g';
+    return`<div class="re" style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <span class="badge ${bc}">${e.label}</span>
+        ${e.feel?`<span class="badge b-g" style="margin-left:4px">Gefühl ${e.feel}/10</span>`:''}
+        ${e.notes?`<div style="font-size:11px;color:var(--text3);margin-top:3px;font-style:italic;font-family:'DM Mono',monospace">${e.notes.slice(0,60)}${e.notes.length>60?'…':''}</div>`:''}
+      </div>
+      <span class="rr">${e.date}</span>
+    </div>`;
+  }).join('');
+}
+
+/* MAKROS */
+function liveMacros() {
+  const kcal=parseFloat(document.getElementById('m-kcal').value)||0;
+  const prot=parseFloat(document.getElementById('m-prot').value)||0;
+  const carb=parseFloat(document.getElementById('m-carb').value)||0;
+  const fat =parseFloat(document.getElementById('m-fat').value) ||0;
+  if(!kcal&&!prot){document.getElementById('live-card').style.display='none';return;}
+  document.getElementById('live-card').style.display='block';
+  const cfg=[{l:'Kalorien',v:kcal,ref:4000,c:'var(--purple)',u:'kcal'},{l:'Protein',v:prot,ref:250,c:'var(--green)',u:'g'},{l:'Carbs',v:carb,ref:400,c:'var(--amber)',u:'g'},{l:'Fett',v:fat,ref:100,c:'#f08052',u:'g'}];
+  document.getElementById('live-bars').innerHTML=cfg.map(b=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--text2);font-family:'DM Mono',monospace">${b.l}</span><span style="color:var(--text)">${b.v} ${b.u}</span></div><div class="pbb"><div class="pb" style="width:${Math.min(100,Math.round(b.v/b.ref*100))}%;background:${b.c}"></div></div></div>`).join('');
+}
+
+function saveMacros() {
+  const kcal=parseFloat(document.getElementById('m-kcal').value)||0;
+  if(!kcal) return;
+  const prot=parseFloat(document.getElementById('m-prot').value)||0;
+  const carb=parseFloat(document.getElementById('m-carb').value)||0;
+  const fat =parseFloat(document.getElementById('m-fat').value) ||0;
+  macroLog.unshift({date:new Date().toLocaleDateString('de-DE'),kcal,prot,carb,fat});
+  persist();
+  document.getElementById('d-kcal').textContent=kcal;
+  document.getElementById('d-prot').textContent=prot;
+  document.getElementById('d-carb').textContent=carb;
+  document.getElementById('d-fat').textContent =fat;
+  ['m-kcal','m-prot','m-carb','m-fat'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('live-card').style.display='none';
+  renderMacroHistory();
+}
+
+function renderMacroHistory() {
+  const el=document.getElementById('m-history');
+  if(!macroLog.length){el.innerHTML='<span style="color:var(--text3)">Noch keine Einträge.</span>';return;}
+  el.innerHTML=macroLog.map((e,i)=>`
+    <div class="re" style="flex-direction:column;align-items:flex-start">
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center">
+        <div id="ml-txt-${i}" style="font-family:'DM Mono',monospace;font-size:13px">${e.kcal} kcal · P:${e.prot}g · C:${e.carb}g · F:${e.fat}g</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="rr">${e.date}</span>
+          <button class="icon-btn" onclick="toggleML(${i})">✎</button>
+        </div>
+      </div>
+      <div id="ml-form-${i}" style="display:none;width:100%" class="edit-box">
+        <div class="r4" style="gap:6px">
+          <div><label style="margin-top:0">kcal</label><input type="number" id="ml-k-${i}" value="${e.kcal}"></div>
+          <div><label style="margin-top:0">Protein</label><input type="number" id="ml-p-${i}" value="${e.prot}"></div>
+          <div><label style="margin-top:0">Carbs</label><input type="number" id="ml-c-${i}" value="${e.carb}"></div>
+          <div><label style="margin-top:0">Fett</label><input type="number" id="ml-f-${i}" value="${e.fat}"></div>
+        </div>
+        <div class="brow" style="margin-top:8px">
+          <button class="btn" style="margin-top:0;padding:5px 14px;font-size:12px" onclick="saveML(${i})">Speichern</button>
+          <button class="btn" style="margin-top:0;padding:5px 14px;font-size:12px" onclick="toggleML(${i})">Abbrechen</button>
+          <button class="btn-r" onclick="delML(${i})">Löschen</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleML(i){const f=document.getElementById('ml-form-'+i);f.style.display=f.style.display==='none'?'block':'none';}
+function saveML(i){macroLog[i]={...macroLog[i],kcal:parseFloat(document.getElementById('ml-k-'+i).value)||0,prot:parseFloat(document.getElementById('ml-p-'+i).value)||0,carb:parseFloat(document.getElementById('ml-c-'+i).value)||0,fat:parseFloat(document.getElementById('ml-f-'+i).value)||0};persist();renderMacroHistory();}
+function delML(i){if(!confirm('Eintrag löschen?'))return;macroLog.splice(i,1);persist();renderMacroHistory();}
+
+/* EXPORT / IMPORT */
+function exportData() {
+  const blob=new Blob([JSON.stringify({v:2,checkins,trainingLog,macroLog},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='dino_hub_'+new Date().toLocaleDateString('de-DE').replace(/\./g,'-')+'.json'; a.click();
+}
+function importData(input) {
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(d.checkins)    checkins=d.checkins;
+      if(d.trainingLog) trainingLog=d.trainingLog;
+      if(d.macroLog)    macroLog=d.macroLog;
+      persist(); load();
+      const msg=document.getElementById('import-msg');
+      msg.textContent=`Import erfolgreich — ${checkins.length} Check-ins, ${trainingLog.length} Einheiten, ${macroLog.length} Makro-Tage.`;
+      msg.style.display='block'; setTimeout(()=>msg.style.display='none',5000);
+    }catch(err){alert('Import fehlgeschlagen.');}
+  };
+  reader.readAsText(file);
+}
+
+/* INIT */
+document.getElementById('t-date').value = new Date().toISOString().split('T')[0];
+renderSets();
+load();
+</script>
+</body>
+</html>
